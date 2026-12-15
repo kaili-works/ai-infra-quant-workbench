@@ -107,7 +107,7 @@ def _render(out_dir: Path, record: dict[str, Any]) -> None:
 
 _TRACK_COLORS = ("accent", "cyan", "violet", "amber")
 _TRACK_LABELS = {
-    "semiconductor_equipment": "半导体设备",
+    "semiconductor_equipment": "半导体与芯片",
     "optical_module": "光模块",
     "idc_compute": "IDC/算力",
     "power_cooling": "电源温控",

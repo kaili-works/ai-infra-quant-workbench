@@ -14,7 +14,7 @@ def _payload(default_config_path):
 
 
 def test_default_config_resolves_to_tiered_equal_weight(default_config_path):
-    _, result = load_and_resolve(default_config_path)
+    config, result = load_and_resolve(default_config_path)
 
     assert result.weights == pytest.approx(
         {
@@ -24,6 +24,8 @@ def test_default_config_resolves_to_tiered_equal_weight(default_config_path):
             "power_cooling": 0.15,
         }
     )
+    track_names = {track.track_id: track.name for track in config.tracks.items}
+    assert track_names["semiconductor_equipment"] == "半导体与芯片"
     assert result.core_total == pytest.approx(0.60)
     assert sum(result.weights.values()) == pytest.approx(1.0)
     assert result.warnings == ()

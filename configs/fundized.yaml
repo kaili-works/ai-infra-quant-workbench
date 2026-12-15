@@ -1,7 +1,7 @@
 # 基金化实验方案：未开通创业板/科创板权限时，用基金替代这两个板块的个股暴露
 # 创业板 -> 场内创业板 ETF；科创板 -> 场外科创 50 联接基金（场内 588 系列仍需科创板权限）
 strategy_id: tech_shovel_fundized
-version: 0.2.0
+version: 0.3.0
 name: 科技卖铲人·基金化实验
 
 tracks:
@@ -18,7 +18,7 @@ tracks:
     allow_non_track_assets: false
   items:
     - track_id: semiconductor_equipment
-      name: 半导体设备与材料
+      name: 半导体与芯片
       tier: core
     - track_id: optical_module
       name: 光模块与光通信

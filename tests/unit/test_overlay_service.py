@@ -40,7 +40,7 @@ STRATEGY = parse_strategy_config(
             "items": [
                 {
                     "track_id": "semiconductor_equipment",
-                    "name": "半导体设备与材料",
+                    "name": "半导体与芯片",
                     "tier": "core",
                 }
             ],

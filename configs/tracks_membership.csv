@@ -169,94 +169,105 @@
 301157.SZ,华塑科技,power_cooling,indirect,0.018843,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 液冷系统 1.88%
 301389.SZ,隆扬电子,power_cooling,indirect,0.013161,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 导热界面材料 1.32%
 688012.SH,中微公司,semiconductor_equipment,core,1.000000,0.90,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 半导体设备相关产品 100.00%
-688120.SH,华海清科,semiconductor_equipment,core,1.000000,0.70,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 半导体装备 87.22%; 半导体服务 12.78%
+688120.SH,华海清科,semiconductor_equipment,core,1.000000,0.90,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 半导体装备 87.22%; 半导体服务 12.78%
+688691.SH,灿芯股份,semiconductor_equipment,core,1.000000,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 芯片量产业务 61.37%; 芯片设计业务 38.63%
+002185.SZ,华天科技,semiconductor_equipment,core,0.999994,0.70,manual_review,,,2026-06-30,2026-06-30 按产品分类：集成电路 100.00%（封装测试，分段未细分）
+688256.SH,寒武纪,semiconductor_equipment,core,0.999920,0.90,manual_review,,,2026-06-30,2026-06-30 按产品分类：云端产品线 99.98%；边缘产品线 0.01%（人工智能芯片，分段未细分）
+688041.SH,海光信息,semiconductor_equipment,core,0.999753,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 高端处理器 99.98%
+688206.SH,概伦电子,semiconductor_equipment,core,0.999326,0.90,manual_review,,,2026-06-30,2026-06-30 按产品分类：EDA工具授权 66.73%；技术开发解决方案 20.53%；半导体器件特性测试系统 12.67%
+688521.SH,芯原股份,semiconductor_equipment,core,0.998889,0.90,manual_review,,,2026-06-30,2026-06-30 按产品分类：量产服务收入 62.39%；设计服务收入 18.77%；IP授权使用费收入 15.70%；IP特许权使用费收入 3.02%（芯片设计服务与半导体IP）
 688783.SH,西安奕材,semiconductor_equipment,core,0.997877,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体硅测试片 36.30%; 半导体硅抛光片 32.78%; 半导体硅外延片 30.72%
-003026.SZ,中晶科技,semiconductor_equipment,core,0.981440,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体单晶硅片 51.54%; 半导体功率芯片及器件 30.81%; 半导体单晶硅棒 15.80%
-600745.SH,*ST闻泰,semiconductor_equipment,core,0.981284,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体 98.13%
+688721.SH,龙图光罩,semiconductor_equipment,core,0.997854,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 石英掩模版 83.01%; 苏打掩模版 16.77%
+688820.SH,盛合晶微,semiconductor_equipment,core,0.995219,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 芯粒多芯片集成封装 53.66%; 中段硅片加工 33.07%; 晶圆级封装 12.79%
+600584.SH,长电科技,semiconductor_equipment,core,0.994562,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 芯片封测 99.46%
+301095.SZ,广立微,semiconductor_equipment,core,0.994517,0.70,manual_review,,,2026-06-30,2026-06-30 按产品分类：测试设备及配件 62.41%；软件开发及授权 37.04%（EDA软件与晶圆测试）
+688019.SH,安集科技,semiconductor_equipment,core,0.993805,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 销售化学机械抛光液 78.90%; 销售功能性湿电子化学品 20.49%
+688401.SH,路维光电,semiconductor_equipment,core,0.993625,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 石英掩膜版 92.88%; 苏打掩膜版 6.48%
+688138.SH,清溢光电,semiconductor_equipment,core,0.992131,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 石英掩膜版 92.66%; 苏打掩膜版 6.56%
+688107.SH,安路科技,semiconductor_equipment,core,0.985785,0.70,manual_review,,,2026-06-30,2026-06-30 按产品分类：芯片销售收入 98.58%（FPGA芯片，分段未细分）
 688727.SH,恒坤新材,semiconductor_equipment,core,0.980572,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 光刻材料 74.43%; 前驱体材料 17.83%; 特气及其他 5.80%
-300373.SZ,扬杰科技,semiconductor_equipment,core,0.977572,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体器件 89.15%; 半导体芯片 6.17%; 半导体硅片 2.44%
+002156.SZ,通富微电,semiconductor_equipment,core,0.978080,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 集成电路封装测试 97.81%
 301369.SZ,联动科技,semiconductor_equipment,core,0.973784,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体自动化测试系统 88.25%; 半导体激光打标设备及其他一体化设备 9.12%
-300623.SZ,捷捷微电,semiconductor_equipment,core,0.972305,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 功率半导体器件 63.02%; 功率半导体芯片 34.21%
+688549.SH,中巨芯,semiconductor_equipment,core,0.973317,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 电子湿化学品 61.63%; 电子特种气体及前驱体 35.70%
+688362.SH,甬矽电子,semiconductor_equipment,core,0.973251,0.70,manual_review,,,2026-06-30,2026-06-30 按产品分类：扁平无引脚封装产品 39.75%；系统级封装产品 38.05%；高密度细间距凸点倒装产品 14.91%；晶圆级封测产品 4.61%
 603688.SH,石英股份,semiconductor_equipment,core,0.969665,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 石英管(棒) 87.41%; 石英砂 9.06%; 石英坩埚 0.49%
-688126.SH,沪硅产业,semiconductor_equipment,core,0.966326,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体硅片 96.63%
+688385.SH,复旦微电,semiconductor_equipment,core,0.968250,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 设计及销售集成电路 96.83%
+688249.SH,晶合集成,semiconductor_equipment,core,0.967958,0.70,manual_review,,,2026-06-30,2026-06-30 按产品分类：集成电路 96.80%（晶圆代工，分段未细分）
+688126.SH,沪硅产业,semiconductor_equipment,core,0.966326,0.70,manual_review,,,2026-06-30,2026-06-30 按产品分类：半导体硅片 96.63%
 688072.SH,拓荆科技,semiconductor_equipment,core,0.965707,0.70,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 半导体专用设备 96.57%
-688037.SH,芯源微,semiconductor_equipment,core,0.964182,0.70,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 电子工艺装备 96.42%
-688361.SH,中科飞测,semiconductor_equipment,core,0.963849,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 检测设备 68.17%; 量测设备 28.22%
+688037.SH,芯源微,semiconductor_equipment,core,0.964182,0.90,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 电子工艺装备 96.42%
+688361.SH,中科飞测,semiconductor_equipment,core,0.963849,0.90,manual_review,,,2026-06-30,2026-06-30 按产品分类：检测设备 68.17%；量测设备 28.22%
 301717.SZ,超纯应材,semiconductor_equipment,core,0.963627,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体设备特殊涂层零部件 96.36%
-002371.SZ,北方华创,semiconductor_equipment,core,0.952547,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 电子工艺装备 95.25%
-301568.SZ,思泰克,semiconductor_equipment,core,0.945646,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 锡膏印刷检测设备 62.59%; 自动光学检测设备 31.98%
-688401.SH,路维光电,semiconductor_equipment,core,0.928785,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 石英掩膜版 92.88%
-688138.SH,清溢光电,semiconductor_equipment,core,0.926580,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 石英掩膜版 92.66%
+688535.SH,华海诚科,semiconductor_equipment,core,0.958508,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 环氧塑封材料 95.85%
+688347.SH,华虹宏力,semiconductor_equipment,core,0.956793,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 集成电路晶圆代工 95.68%
+688008.SH,澜起科技,semiconductor_equipment,core,0.952715,0.90,auto_zygc,,,2026-09-30,2026-09-30 按产品分类: 互连类芯片 95.27%
+002371.SZ,北方华创,semiconductor_equipment,core,0.952547,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 电子工艺装备 95.25%
+688233.SH,神工股份,semiconductor_equipment,core,0.943266,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 大直径硅材料 62.45%; 硅零部件 31.88%
+300223.SZ,君正股份,semiconductor_equipment,core,0.928677,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 存储芯片 66.50%; 计算芯片 26.37%
+688981.SH,中芯国际,semiconductor_equipment,core,0.928128,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 集成电路晶圆代工 92.81%
 688652.SH,京仪装备,semiconductor_equipment,core,0.923754,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体专用温控设备 69.02%; 半导体专用工艺废气处理设备 23.36%
 688432.SH,有研硅,semiconductor_equipment,core,0.919467,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体硅抛光片 52.83%; 刻蚀设备用硅材料 39.12%
+688416.SH,恒烁股份,semiconductor_equipment,core,0.914153,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 存储芯片 91.42%
+688135.SH,利扬芯片,semiconductor_equipment,core,0.912850,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 芯片成品测试 49.02%; 晶圆测试 42.26%
 603061.SH,金海通,semiconductor_equipment,core,0.906433,0.70,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 测试分选机 90.64%
 688082.SH,盛美上海,semiconductor_equipment,core,0.900000,0.70,manual_review,,,2026-06-30,2026-06-30 按产品分类：销售商品 99.86%（主营为半导体清洗设备，分段未细分）
-688531.SH,日联科技,semiconductor_equipment,core,0.886647,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: X射线智能检测设备 81.42%; 其他智能检测设备 7.25%
-688261.SH,东微半导,semiconductor_equipment,core,0.877856,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 功率半导体产品 87.79%
+300474.SZ,景嘉微,semiconductor_equipment,core,0.897876,0.60,manual_review,,,2026-06-30,2026-06-30 按产品分类：图形显控领域产品 71.40%；芯片领域产品 18.39%（GPU/图形显控，分段未细分）
+688702.SH,盛科通信,semiconductor_equipment,core,0.890860,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 以太网交换芯片 83.56%; 以太网交换芯片模组 5.52%
+688545.SH,兴福电子,semiconductor_equipment,core,0.879166,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 通用湿电子化学品 67.03%; 功能湿电子化学品 18.53%; 湿电子化学品回收综合利用业务 2.33%; 电子特气 0.02%
+301629.SZ,矽电股份,semiconductor_equipment,core,0.877676,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 晶圆探针台 63.91%; 晶粒探针台 23.86%
 300604.SZ,长川科技,semiconductor_equipment,core,0.875421,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 测试机 54.08%; 分选机 33.47%
-688200.SH,华峰测控,semiconductor_equipment,core,0.868012,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 测试系统 86.80%
+688200.SH,华峰测控,semiconductor_equipment,core,0.868012,0.70,manual_review,,,2026-06-30,2026-06-30 按产品分类：测试系统 86.80%
+300236.SZ,上海新阳,semiconductor_equipment,core,0.866791,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 集成电路材料 82.99%; 集成电路材料配套设备及配件 3.69%
 300346.SZ,南大光电,semiconductor_equipment,core,0.862400,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 特气产品 56.75%; 前驱体材料(含MO源) 29.49%
-300666.SZ,江丰电子,semiconductor_equipment,core,0.846007,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 超高纯靶材 61.04%; 精密零部件 23.56%
-300576.SZ,容大感光,semiconductor_equipment,core,0.837326,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: PCB光刻胶 83.73%
+688146.SH,中船特气,semiconductor_equipment,core,0.852448,0.70,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 电子特种气体 85.24%
+603986.SH,兆易创新,semiconductor_equipment,core,0.849705,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 存储芯片 84.97%
+300666.SZ,江丰电子,semiconductor_equipment,core,0.846007,0.70,manual_review,,,2026-06-30,2026-06-30 按产品分类：超高纯靶材 61.04%；精密零部件 23.56%
 688234.SH,天岳先进,semiconductor_equipment,core,0.836231,0.70,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 碳化硅半导体材料 83.62%
 688797.SH,臻宝科技,semiconductor_equipment,core,0.830828,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 泛半导体零部件 83.08%
-688721.SH,龙图光罩,semiconductor_equipment,core,0.830114,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 石英掩模版 83.01%
+603501.SH,豪威集团,semiconductor_equipment,core,0.828625,0.70,manual_review,,,2025-12-31,2025-12-31 按产品分类：图像传感器解决方案业务 73.63%；模拟解决方案业务 5.59%；显示解决方案业务 3.26%；半导体设计服务 0.38%
 600520.SH,三佳科技,semiconductor_equipment,core,0.826191,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体封装装备 82.62%
+688531.SH,日联科技,semiconductor_equipment,core,0.814152,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: X射线智能检测设备 81.42%
+688216.SH,气派科技,semiconductor_equipment,core,0.813415,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 集成电路封装测试 79.57%; 晶圆测试 1.77%
 603690.SH,至纯科技,semiconductor_equipment,core,0.800000,0.60,manual_review,,,2025-12-31,2025-12-31 按产品分类：系统集成 80.34%；主营为高纯工艺系统
-688019.SH,安集科技,semiconductor_equipment,core,0.788954,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 销售化学机械抛光液 78.90%
-605358.SH,立昂微,semiconductor_equipment,core,0.775236,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体硅片 68.52%; 化合物半导体射频和光电芯片 9.00%
-300632.SZ,光莆股份,semiconductor_equipment,core,0.766569,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体光应用 76.66%
+688047.SH,龙芯中科,semiconductor_equipment,core,0.787760,0.80,manual_review,,,2026-06-30,2026-06-30 按产品分类：信息化类芯片 53.93%；工控类芯片 24.85%（CPU芯片，分段未细分）
+605358.SH,立昂微,semiconductor_equipment,core,0.775236,0.70,manual_review,,,2026-06-30,2026-06-30 按产品分类：半导体硅片 68.52%；化合物半导体射频和光电芯片 9.00%
+603005.SH,晶方科技,semiconductor_equipment,core,0.770244,0.70,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 芯片封装及测试 77.02%
+300480.SZ,光力科技,semiconductor_equipment,core,0.769775,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体封测装备类产品 76.98%
+301269.SZ,华大九天,semiconductor_equipment,core,0.766841,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: EDA软件销售 76.68%
+003026.SZ,中晶科技,semiconductor_equipment,core,0.673382,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体单晶硅片 51.54%; 半导体单晶硅棒 15.80%
 300054.SZ,鼎龙股份,semiconductor_equipment,core,0.655966,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体材料(含CMP抛光垫、CMP抛光液、CMP清洗液、YPI、PSPI、TFE-INK、临时键合胶、半导体封装PI、晶圆光刻胶、芯片) 65.60%
-688662.SH,富信科技,semiconductor_equipment,core,0.637563,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体热电器件 41.93%; 半导体热电系统 21.82%
 688419.SH,耐科装备,semiconductor_equipment,core,0.577906,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体封装设备 47.95%; 半导体封装模具 9.84%
-688001.SH,华兴源创,semiconductor_equipment,core,0.546721,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 检测设备 54.67%
-688556.SH,高测股份,semiconductor_equipment,core,0.537916,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 硅片及切割加工服务 53.79%
+301348.SZ,蓝箭电子,semiconductor_equipment,core,0.573851,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 封测服务 57.39%
+688627.SH,精智达,semiconductor_equipment,core,0.553620,0.70,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 半导体存储器件测试 55.36%
 688147.SH,微导纳米,semiconductor_equipment,core,0.528521,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体设备 52.85%
-300417.SZ,南华仪器,semiconductor_equipment,core,0.517934,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 机动车检测设备及系统 51.79%
 002409.SZ,雅克科技,semiconductor_equipment,core,0.507187,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体化学材料、光刻胶及配套试剂 50.72%
 300260.SZ,新莱应材,semiconductor_equipment,core,0.505971,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 高纯及超高纯应用材料 36.56%; 洁净应用材料 14.04%
 300316.SZ,晶盛机电,semiconductor_equipment,sub_core,0.500000,0.50,manual_review,,,2026-06-30,2026-06-30 按产品分类：设备及其服务 62.73%（含半导体与光伏设备）
 688808.SH,联讯仪器,semiconductor_equipment,core,0.494617,0.70,auto_zygc,,,2025-09-30,2025-09-30 按产品分类: 半导体测试设备 49.46%
-301528.SZ,多浦乐,semiconductor_equipment,core,0.469830,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 工业无损检测设备 46.98%
-301598.SZ,博科测试,semiconductor_equipment,core,0.465156,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 伺服液压测试系统解决方案 46.52%
-603355.SH,莱克电气,semiconductor_equipment,core,0.423193,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 电机、新能源汽车精密零部件及其他零部件产品 42.32%
 688328.SH,深科达,semiconductor_equipment,core,0.417501,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体设备 41.75%
 688383.SH,新益昌,semiconductor_equipment,core,0.401324,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体设备 40.13%
-301312.SZ,智立方,semiconductor_equipment,core,0.393925,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体 39.39%
 300706.SZ,阿石创,semiconductor_equipment,core,0.367412,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 溅射靶材 36.74%
 300567.SZ,精测电子,semiconductor_equipment,sub_core,0.360000,0.70,manual_review,,,2026-06-30,2026-06-30 按产品分类：半导体 35.57%（另有显示 46.54%）
-002199.SZ,东晶电子,semiconductor_equipment,core,0.359669,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 石英晶体元器件 35.97%
-688549.SH,中巨芯,semiconductor_equipment,core,0.356978,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 电子特种气体及前驱体 35.70%
-300656.SZ,民德电子,semiconductor_equipment,core,0.356026,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 功率半导体产品 35.60%
-003031.SZ,中瓷电子,semiconductor_equipment,core,0.348674,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 第三代半导体器件及模块 34.87%
 688530.SH,欧莱新材,semiconductor_equipment,core,0.344327,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 靶材 34.43%
-301689.SZ,电科思仪,semiconductor_equipment,core,0.332292,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 测试系统 33.23%
-688820.SH,盛合晶微,semiconductor_equipment,core,0.330701,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 中段硅片加工 33.07%
+002436.SZ,兴森科技,semiconductor_equipment,core,0.329130,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: IC封装基板 29.94%; 半导体测试板 2.97%
+688079.SH,美迪凯,semiconductor_equipment,core,0.321901,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体封测 23.46%; 半导体零部件及精密加工服务 8.73%
 688409.SH,富创精密,semiconductor_equipment,core,0.312244,0.70,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 气体传输系统 31.22%
-688148.SH,芳源股份,semiconductor_equipment,core,0.310681,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 前驱体 31.07%
 688661.SH,和林微纳,semiconductor_equipment,core,0.305216,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体芯片测试探针 30.52%
 300936.SZ,中英科技,semiconductor_equipment,sub_core,0.275850,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体封装材料 27.58%
-688079.SH,美迪凯,semiconductor_equipment,sub_core,0.267874,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体声光学 18.06%; 半导体零部件及精密加工服务 8.73%
 000021.SZ,深科技,semiconductor_equipment,sub_core,0.258263,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 存储半导体 25.83%
+002916.SZ,深南电路,semiconductor_equipment,sub_core,0.239712,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 封装基板 23.97%
 688720.SH,艾森股份,semiconductor_equipment,sub_core,0.229340,0.90,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 光刻胶及配套试剂 22.93%
 002129.SZ,TCL中环,semiconductor_equipment,sub_core,0.210994,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体材料 21.10%
-300689.SZ,澄天伟业,semiconductor_equipment,sub_core,0.200199,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体产品 20.02%
-002079.SZ,苏州固锝,semiconductor_equipment,sub_core,0.197607,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体 19.76%
+688035.SH,德邦科技,semiconductor_equipment,sub_core,0.203658,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 集成电路封装材料 20.37%
 688596.SH,正帆科技,semiconductor_equipment,sub_core,0.174064,0.90,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 半导体设备零组件 17.41%
-603501.SH,豪威集团,semiconductor_equipment,sub_core,0.173786,0.70,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 半导体代理销售 17.00%; 半导体设计服务 0.38%
-002957.SZ,科瑞技术,semiconductor_equipment,sub_core,0.169960,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 精密零部件 17.00%
 300553.SZ,集智股份,semiconductor_equipment,sub_core,0.160499,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 测试机 16.05%
-601908.SH,京运通,semiconductor_equipment,sub_core,0.156769,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 硅片 15.68%
-688206.SH,概伦电子,semiconductor_equipment,indirect,0.126708,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体器件特性测试系统 12.67%
+688486.SH,龙迅股份,semiconductor_equipment,sub_core,0.154642,0.70,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 互连芯片 15.46%
+300053.SZ,航宇微,semiconductor_equipment,indirect,0.133746,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: AI芯片及算法 13.37%
 688392.SH,骄成超声,semiconductor_equipment,indirect,0.124516,0.50,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 半导体超声波设备 12.45%
-688113.SH,联测科技,semiconductor_equipment,indirect,0.092479,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 平衡机及相关振动检测设备 9.25%
 600353.SH,旭光电子,semiconductor_equipment,indirect,0.064359,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体封装及热管理用氮化物电子材料 6.44%
-002049.SZ,紫光国微,semiconductor_equipment,indirect,0.056087,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 石英晶体频率器件 5.61%
-688233.SH,神工股份,semiconductor_equipment,indirect,0.051308,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体大尺寸硅片 5.13%
-688516.SH,奥特维,semiconductor_equipment,indirect,0.030340,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体 3.03%
-002436.SZ,兴森科技,semiconductor_equipment,indirect,0.029721,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体测试板 2.97%
+002449.SZ,国星光电,semiconductor_equipment,indirect,0.044054,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 集成电路封装测试 4.41%
+300842.SZ,帝科股份,semiconductor_equipment,indirect,0.030665,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 存储芯片 3.07%
 300456.SZ,赛微电子,semiconductor_equipment,indirect,0.024806,0.90,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体设备 2.48%
-300382.SZ,斯莱克,semiconductor_equipment,indirect,0.021168,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 智能检测设备 2.12%
-688005.SH,容百科技,semiconductor_equipment,indirect,0.013594,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 前驱体 1.36%
+605588.SH,冠石科技,semiconductor_equipment,indirect,0.017755,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 光掩膜版 1.78%
 688181.SH,八亿时空,semiconductor_equipment,indirect,0.012520,0.50,auto_zygc,,,2025-12-31,2025-12-31 按产品分类: 半导体材料 1.25%
-603595.SH,东尼电子,semiconductor_equipment,indirect,0.010695,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 半导体 1.07%
+688809.SH,强一股份,semiconductor_equipment,indirect,0.012510,0.50,auto_zygc,,,2026-06-30,2026-06-30 按产品分类: 晶圆测试板销售 1.25%

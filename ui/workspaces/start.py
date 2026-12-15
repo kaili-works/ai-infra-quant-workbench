@@ -26,7 +26,7 @@ def _render_hero() -> None:
         unsafe_allow_html=True,
     )
     st.markdown(
-        "<p class='tw-hero-lede'>聚焦半导体设备、光模块、IDC 与算力、电源液冷等 "
+        "<p class='tw-hero-lede'>聚焦半导体与芯片、光模块、IDC 与算力、电源液冷等 "
         "AI 基础设施关键硬件环节，用四维评分、赛道门控和纯度加权生成候选组合，"
         "再用回测、跟踪和复盘验证它。</p>",
         unsafe_allow_html=True,

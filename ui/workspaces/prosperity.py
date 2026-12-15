@@ -26,7 +26,7 @@ from quant_workbench.infrastructure.config import load_strategy_config
 from . import common
 
 _SHORT_NAMES = {
-    "semiconductor_equipment": "半导体设备",
+    "semiconductor_equipment": "半导体与芯片",
     "optical_module": "光模块",
     "idc_compute": "IDC/算力",
     "power_cooling": "电源温控",

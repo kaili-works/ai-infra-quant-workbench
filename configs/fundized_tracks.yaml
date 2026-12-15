@@ -1,7 +1,7 @@
 # 赛道基金化实验（不开任何板块权限）：买不了的创业板/科创板个股换成赛道 ETF
 # （芯片/通信/云计算）；电源与液冷没有可买 ETF，只买主板个股。
 strategy_id: tech_shovel_fundized_tracks
-version: 0.2.0
+version: 0.3.0
 name: 科技卖铲人·赛道基金化实验
 
 tracks:
@@ -18,7 +18,7 @@ tracks:
     allow_non_track_assets: false
   items:
     - track_id: semiconductor_equipment
-      name: 半导体设备与材料
+      name: 半导体与芯片
       tier: core
     - track_id: optical_module
       name: 光模块与光通信

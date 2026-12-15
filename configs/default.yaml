@@ -1,7 +1,7 @@
 # 科技卖铲人策略基线方案（M0 候选模板，未经数据验证）
 # 赛道基线采用分层等权：核心 60% / 次核心 25% / 间接 15%
 strategy_id: tech_shovel_v1
-version: 0.2.0
+version: 0.3.0
 name: 科技卖铲人基线
 
 tracks:
@@ -18,7 +18,7 @@ tracks:
     allow_non_track_assets: false
   items:
     - track_id: semiconductor_equipment
-      name: 半导体设备与材料
+      name: 半导体与芯片
       tier: core
     - track_id: optical_module
       name: 光模块与光通信

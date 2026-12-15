@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
+from pathlib import Path
 
 from quant_workbench.data.repositories.sqlite_repo import SqliteRepository
 from quant_workbench.domain.selection.candidates import (
@@ -98,6 +99,57 @@ def test_suggest_tie_prefers_first_rule():
 
     assert suggestion is not None
     assert suggestion.track_id == "first"
+
+
+def test_semiconductor_rule_covers_chip_chain_and_excludes_power():
+    from quant_workbench.infrastructure.config import load_payload
+
+    rules_path = Path(__file__).resolve().parents[2] / "configs" / "track_keywords.yaml"
+    rules = MatchRules.model_validate(load_payload(rules_path))
+    included = [
+        "半导体设备",
+        "半导体硅片",
+        "高端处理器",
+        "互连类芯片",
+        "存储芯片",
+        "集成电路晶圆代工",
+        "芯片封测",
+        "EDA软件销售",
+        "半导体IP授权",
+    ]
+    for name in included:
+        suggestion = suggest_membership(
+            "688001.SH",
+            [
+                Segment(
+                    report_date="2026-06-30",
+                    category="按产品分类",
+                    name=name,
+                    revenue_ratio=0.80,
+                )
+            ],
+            "",
+            rules,
+        )
+        assert suggestion is not None, name
+        assert suggestion.track_id == "semiconductor_equipment"
+        assert suggestion.tier is TrackTier.CORE
+
+    for name in ("功率半导体器件", "半导体分立器件", "PCB光刻胶", "光伏硅片"):
+        suggestion = suggest_membership(
+            "688002.SH",
+            [
+                Segment(
+                    report_date="2026-06-30",
+                    category="按产品分类",
+                    name=name,
+                    revenue_ratio=0.80,
+                )
+            ],
+            "",
+            rules,
+        )
+        assert suggestion is None, name
 
 
 def test_membership_evidence_roundtrip(tmp_path):

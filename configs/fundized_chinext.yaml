@@ -1,7 +1,7 @@
 # 只开通创业板权限的方案：创业板个股直接买，
 # 只有科创板个股用场外指数基金替代（科创板 ETF 本身需要科创板权限，不能买）。
 strategy_id: tech_shovel_fundized_chinext
-version: 0.2.0
+version: 0.3.0
 name: 科技卖铲人·创业板权限版
 
 tracks:
@@ -18,7 +18,7 @@ tracks:
     allow_non_track_assets: false
   items:
     - track_id: semiconductor_equipment
-      name: 半导体设备与材料
+      name: 半导体与芯片
       tier: core
     - track_id: optical_module
       name: 光模块与光通信

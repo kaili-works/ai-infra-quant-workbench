@@ -19,7 +19,7 @@ tracks:
     allow_non_track_assets: false
   items:
     - track_id: semiconductor_equipment
-      name: 半导体设备与材料
+      name: 半导体与芯片
       tier: core
     - track_id: optical_module
       name: 光模块与光通信
