@@ -1,0 +1,63 @@
+# 科技卖铲人策略基线方案（M0 候选模板，未经数据验证）
+# 赛道基线采用分层等权：核心 60% / 次核心 25% / 间接 15%
+strategy_id: tech_shovel_v1
+version: 0.2.0
+name: 科技卖铲人基线
+
+tracks:
+  layers:
+    core: 0.60
+    sub_core: 0.25
+    indirect: 0.15
+  constraints:
+    core_total_min: 0.60
+    core_total_max: 0.75
+    single_track_max: 0.30
+    min_holdings_per_track: 2
+    max_holdings_per_track: 5
+    allow_non_track_assets: false
+  items:
+    - track_id: semiconductor_equipment
+      name: 半导体设备与材料
+      tier: core
+    - track_id: optical_module
+      name: 光模块与光通信
+      tier: core
+    - track_id: idc_compute
+      name: IDC 与算力运营
+      tier: sub_core
+    - track_id: power_cooling
+      name: 电源与液冷配套
+      tier: indirect
+
+scoring:
+  dimensions:
+    profit_quality: 0.2833333333333333
+    growth: 0.2833333333333333
+    valuation: 0.2833333333333333
+    risk_resilience: 0.15
+
+portfolio:
+  method: equal
+  top_n: 18
+  score_exponent: 1.0
+  purity_exponent: 1.0
+  cash_buffer: 0.0
+  max_stock_weight: 0.15
+
+# 个股—海外基金混合组合（M5-5D）；三段权重按总资产计，合计必须为 1，任一段可为 0
+# 默认偏海外暴露：用 A 股场内跨境 ETF 补足买不了的海外股票
+hybrid:
+  stock_sleeve: 0.30
+  overseas_fund_sleeve: 0.60
+  cash: 0.10
+  max_overseas_funds: 5
+  overseas_fund_max_weight: 0.40
+  lookthrough_stock_max: 0.15
+  overseas_exchange_only: true
+  overseas_us_only: true
+  min_mapping_coverage: 0.10
+  premium_warn: 0.05
+  premium_exclude: 0.20
+  premium_p90_multiple: 2.0
+  premium_weight_floor: 0.30

@@ -1,0 +1,57 @@
+# 由工作台权重编辑器生成：来自 configs/default.yaml，信号日 2026-12-10
+strategy_id: tech_shovel_v1
+version: 0.1.1
+name: 科技卖铲人基线
+tracks:
+  layers:
+    core: 0.6
+    sub_core: 0.25
+    indirect: 0.15
+  constraints:
+    core_total_min: 0.6
+    core_total_max: 0.75
+    single_track_max: 0.3
+    min_holdings_per_track: 3
+    allow_non_track_assets: false
+  items:
+  - track_id: semiconductor_equipment
+    name: 半导体设备与材料
+    tier: core
+    base_weight: 0.25
+    min_weight: 0.0
+    max_weight: 1.0
+    notes: ''
+  - track_id: optical_module
+    name: 光模块与光通信
+    tier: core
+    base_weight: 0.35
+    min_weight: 0.0
+    max_weight: 1.0
+    notes: ''
+  - track_id: idc_compute
+    name: IDC 与算力运营
+    tier: sub_core
+    base_weight: 0.25
+    min_weight: 0.0
+    max_weight: 1.0
+    notes: ''
+  - track_id: power_cooling
+    name: 电源与液冷配套
+    tier: indirect
+    base_weight: 0.15
+    min_weight: 0.0
+    max_weight: 1.0
+    notes: ''
+scoring:
+  dimensions:
+    profit_quality: 0.25
+    growth: 0.25
+    valuation: 0.25
+    risk_resilience: 0.25
+portfolio:
+  method: equal
+  top_n: 15
+  score_exponent: 1.0
+  purity_exponent: 1.0
+  cash_buffer: 0.0
+  max_stock_weight: 0.15

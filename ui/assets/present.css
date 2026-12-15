@@ -1,0 +1,32 @@
+/* 展示模式：仅在 ?present=1 时注入，不改动日常界面 */
+[data-testid="stSidebar"] { display: none !important; }
+[data-testid="stToolbar"],
+[data-testid="stStatusWidget"],
+[data-testid="stDecoration"],
+[data-testid="stAppDeployButton"] { display: none !important; }
+[data-testid="stHeader"] { background: transparent; height: 0; }
+
+html { font-size: 17.5px; }
+.block-container { max-width: 1600px !important; padding-top: 1.6rem; }
+
+.tw-page-head h1 { font-size: 42px; }
+.tw-page-head p { font-size: 19px; max-width: 70ch; }
+.tw-page-flow { margin-top: 16px; }
+.tw-page-flow .lbl { font-size: 13.5px; }
+.tw-page-flow .ico svg { width: 17px; height: 17px; }
+.tw-section { font-size: 12.5px; }
+.tw-metric { padding: 14px 18px; }
+.tw-metric .v { font-size: 24px; }
+.tw-table { font-size: 14px; }
+.tw-table th { font-size: 11.5px; }
+
+/* 截图时隐藏导出按钮，保留页面主体 */
+.stDownloadButton { display: none !important; }
+
+.tw-exit-present {
+  position: fixed; top: 10px; right: 14px; z-index: 1000;
+  font-family: var(--tw-mono); font-size: 11px; color: var(--tw-muted);
+  border: 1px solid var(--tw-line-strong); border-radius: 4px;
+  padding: 3px 8px; text-decoration: none; background: rgba(12, 18, 32, 0.85);
+}
+.tw-exit-present:hover { color: var(--tw-accent); border-color: var(--tw-accent); }

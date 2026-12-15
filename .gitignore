@@ -1,0 +1,34 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# 本地数据与运行产物不入库
+data/raw/
+data/curated/
+data/features/
+data/snapshots/
+data/backup/
+data/probe/
+data/*.db
+data/*.db-*
+data/*.log
+data/*.png
+output/
+backups/
+dist/
+forsocialmedia/
+*.log
+
+# 预览截图体积较大，保留在本地；HTML 预览仍入库
+preview/*.png
+.screenshots/
+.workbuddy/
+
+.DS_Store
+Thumbs.db

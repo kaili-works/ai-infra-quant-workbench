@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="40" viewBox="0 0 250 40">
+  <rect x="0" y="4" width="32" height="32" rx="8" fill="#0c1220" stroke="#4c8dff" stroke-width="1"/>
+  <text x="16" y="26" text-anchor="middle" fill="#4c8dff" font-family="Consolas, monospace" font-size="13">AI</text>
+  <text x="42" y="19" fill="#dfe7f6" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="600">AI INFRA 量化工作台</text>
+  <text x="42" y="33" fill="#5d6c86" font-family="Consolas, monospace" font-size="11" letter-spacing="0.5">AI INFRA QUANT WORKBENCH</text>
+</svg>

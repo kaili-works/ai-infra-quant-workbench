@@ -1,0 +1,45 @@
+[project]
+name = "ai-infra-quant"
+version = "0.5.0"
+description = "AI 基础设施量化工作台：本地化 AI 基础设施投研与组合回测"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "pydantic>=2.5",
+    "pyarrow>=15",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.36", "plotly>=5.20", "matplotlib>=3.7"]
+data = ["akshare>=1.14", "baostock>=0.8", "yfinance>=0.2"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+ai-infra-quant = "quant_workbench.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+filterwarnings = ["error::FutureWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
