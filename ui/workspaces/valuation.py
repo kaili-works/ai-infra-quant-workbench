@@ -188,7 +188,10 @@ def _percentile_chart(
     figure = go.Figure(
         go.Bar(
             x=values,
-            y=[f"{row.get('name', '')}（{kind}）" for row, _, kind in items],
+            y=[
+                f"{row.get('instrument_id', '')} {row.get('name', '')}（{kind}）"
+                for row, _, kind in items
+            ],
             orientation="h",
             marker_color=colors,
             text=[f"{value:.0f}%" for value in values],
@@ -213,7 +216,7 @@ def _percentile_chart(
         yaxis={"autorange": "reversed"},
     )
     styled = common.style_figure(figure, min(140 + 24 * len(items), 460))
-    styled.update_layout(margin={"l": 96, "r": 42, "t": 26, "b": 28})
+    styled.update_layout(margin={"l": 150, "r": 42, "t": 26, "b": 28})
     st.plotly_chart(styled, use_container_width=True, theme=None)
     st.caption(
         "估值分位（0–100%，越高越贵），优先 PE 分位、缺失时用 PB；"

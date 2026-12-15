@@ -112,6 +112,7 @@ CAVEATS = [
     "QDII 与海外持仓可以展示，但不参与 A 股底层评分；当前数据层没有全球证券主数据与财务。",
     "映射只展示基金持仓穿透与覆盖率，不构成基金推荐，也不直接生成交易指令。",
     "基金持仓存在披露滞后与份额变化，穿透结果不能代表基金当前真实持仓。",
+    "同一基金的 A/C 等份额持仓相同，映射按基金名称去重，只保留一个份额代表。",
 ]
 
 
@@ -306,6 +307,14 @@ def sync_fund_data(
     }
 
 
+def _share_class_key(name: str) -> tuple[str, int]:
+    """识别同一基金的 A/C 份额：返回（去后缀名称，份额优先级）。"""
+    text = name.strip()
+    if len(text) > 1 and text[-1] in {"A", "C"}:
+        return text[:-1], 0 if text[-1] == "A" else 1
+    return text, 2
+
+
 def build_fund_mapping(
     repository: SqliteRepository,
     *,
@@ -332,7 +341,24 @@ def build_fund_mapping(
     fund_meta = {
         str(row["fund_code"]): row for row in funds.to_dict("records")
     }
-    for fund_code, group in holdings.groupby("fund_code"):
+    groups = {str(code): group for code, group in holdings.groupby("fund_code")}
+    representatives: dict[str, str] = {}
+    for fund_code in sorted(groups):
+        meta = fund_meta.get(fund_code, {})
+        name = str(meta.get("name") or fund_code)
+        key, rank = _share_class_key(name)
+        current = representatives.get(key)
+        if current is None:
+            representatives[key] = fund_code
+            continue
+        current_name = str(fund_meta.get(current, {}).get("name") or current)
+        _, current_rank = _share_class_key(current_name)
+        if (rank, fund_code) < (current_rank, current):
+            representatives[key] = fund_code
+    keep_codes = set(representatives.values())
+    for fund_code, group in groups.items():
+        if fund_code not in keep_codes:
+            continue
         latest_period = latest_periods.get(fund_code)
         semiannual = group[group["disclosure_kind"] == "semiannual"]
         if not semiannual.empty:

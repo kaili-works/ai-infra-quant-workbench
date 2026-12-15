@@ -130,18 +130,51 @@ code, kbd, [data-testid="stMarkdownContainer"] code {
 }
 
 /* 双栏页：右栏内容底边与左栏主按钮对齐 */
-:is(.st-key-hybrid_split, .st-key-hybrid_bt_split) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlockBorderWrapper"] {
+.st-key-hybrid_bt_split [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlockBorderWrapper"] {
   height: 100%;
 }
-:is(.st-key-hybrid_split, .st-key-hybrid_bt_split) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"] {
+.st-key-hybrid_bt_split [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"] {
   height: 100%; display: flex; flex-direction: column;
 }
-:is(.st-key-hybrid_split, .st-key-hybrid_bt_split) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"] > div:last-child {
+.st-key-hybrid_bt_split [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"] > div:last-child {
   margin-top: auto;
+}
+
+/* 混合组合右栏：结果指标+说明作为整体贴底，与左栏按钮底边对齐 */
+.st-key-hybrid_split [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child {
+  display: flex; flex-direction: column;
+}
+.st-key-hybrid_split [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlockBorderWrapper"] {
+  flex: 1 1 auto; display: flex; flex-direction: column; height: auto;
+}
+.st-key-hybrid_split [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"] {
+  flex: 1 1 auto; display: flex; flex-direction: column; height: auto;
+}
+.st-key-hybrid_split [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"] > div:has(> .st-key-hybrid_result_summary) {
+  flex: 1 1 auto; display: flex; flex-direction: column;
+}
+.st-key-hybrid_split .st-key-hybrid_result_summary {
+  flex: 1 1 auto; display: flex; flex-direction: column;
+}
+.st-key-hybrid_split .st-key-hybrid_result_summary > [data-testid="stElementContainer"]:first-child {
+  flex: 1 1 auto; display: flex; flex-direction: column;
+}
+.st-key-hybrid_split .st-key-hybrid_result_summary > [data-testid="stElementContainer"]:first-child > [data-testid="stMarkdown"] {
+  flex: 1 1 auto; display: flex; flex-direction: column;
+}
+.st-key-hybrid_split .st-key-hybrid_result_summary > [data-testid="stElementContainer"]:first-child [data-testid="stMarkdownContainer"] {
+  flex: 1 1 auto; display: flex; flex-direction: column;
+}
+.st-key-hybrid_split .st-key-hybrid_result_summary .tw-metric-strip {
+  flex: 1 1 auto; height: 100%; grid-auto-rows: 1fr;
 }
 
 /* 方案回测右栏指标：三行指标略压高度，与左栏按钮底边齐平 */
 .st-key-hybrid_bt_split .tw-metric { padding: 10.5px 16px; }
+/* 混合组合右栏指标：5 格改 3 列两行并压缩高度，避免高于左栏按钮 */
+.st-key-hybrid_split .tw-metric { padding: 10px 12px; }
+.st-key-hybrid_split .tw-metric .v { font-size: 19px; margin-top: 3px; }
+.st-key-hybrid_split .tw-metric .k { font-size: 9.5px; }
 
 /* 选股设置：左栏末项（新版本保存）贴底，与右栏权重表下边缘对齐 */
 .st-key-selection_settings [data-testid="stColumn"]:first-child > [data-testid="stVerticalBlockBorderWrapper"] {

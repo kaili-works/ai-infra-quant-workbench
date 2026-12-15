@@ -108,7 +108,7 @@ def test_semiconductor_rule_covers_chip_chain_and_excludes_power():
     rules = MatchRules.model_validate(load_payload(rules_path))
     included = [
         "半导体设备",
-        "半导体硅片",
+        "半导体硅抛光片",
         "高端处理器",
         "互连类芯片",
         "存储芯片",

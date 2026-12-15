@@ -145,7 +145,7 @@ def _premium_chart(rows: list[dict[str, Any]]) -> None:
     values = [float(row["premium"]) * 10000 for row in items]
     figure = go.Figure(
         go.Bar(
-            x=[row.get("name", "") for row in items],
+            x=[f"{row.get('fund_code', '')} {row.get('name', '')}" for row in items],
             y=values,
             marker_color=[
                 common.TW["risk"] if value > 0 else common.TW["accent"]

@@ -327,10 +327,10 @@ def _validation(repo) -> None:
         hide_index=True,
         use_container_width=True,
         column_config={
-            "累计收益": st.column_config.NumberColumn(format="%.2%"),
-            "年化": st.column_config.NumberColumn(format="%.2%"),
+            "累计收益": st.column_config.NumberColumn(format="percent"),
+            "年化": st.column_config.NumberColumn(format="percent"),
             "夏普": st.column_config.NumberColumn(format="%.2f"),
-            "最大回撤": st.column_config.NumberColumn(format="%.2%"),
+            "最大回撤": st.column_config.NumberColumn(format="percent"),
             "信息比率": st.column_config.NumberColumn(format="%.2f"),
         },
     )
@@ -338,8 +338,13 @@ def _validation(repo) -> None:
     trials = pd.DataFrame(payload.get("trials", []))
     if not trials.empty:
         st.caption("参数敏感性：一次只改一个参数，所有试验保留。")
-        figure = go.Figure(go.Bar(x=trials["label"], y=trials["sharpe"]))
-        st.plotly_chart(common.style_figure(figure, 260), use_container_width=True, theme=None)
+        if len(trials) > 1:
+            figure = go.Figure(go.Bar(x=trials["label"], y=trials["sharpe"]))
+            st.plotly_chart(
+                common.style_figure(figure, 260), use_container_width=True, theme=None
+            )
+        else:
+            st.caption("本次运行只包含基线试验（未开启参数敏感性或未生成对照），不绘制单柱图。")
         st.dataframe(
             trials[
                 [
@@ -362,6 +367,13 @@ def _validation(repo) -> None:
             ),
             hide_index=True,
             use_container_width=True,
+            column_config={
+                "年化": st.column_config.NumberColumn(format="percent"),
+                "夏普": st.column_config.NumberColumn(format="%.2f"),
+                "最大回撤": st.column_config.NumberColumn(format="percent"),
+                "信息比率": st.column_config.NumberColumn(format="%.2f"),
+                "年化单边换手": st.column_config.NumberColumn(format="%.2f"),
+            },
         )
 
     windows = pd.DataFrame(payload.get("walk_forward", []))
@@ -380,6 +392,12 @@ def _validation(repo) -> None:
             ),
             hide_index=True,
             use_container_width=True,
+            column_config={
+                "历史夏普": st.column_config.NumberColumn(format="%.2f"),
+                "样本外收益": st.column_config.NumberColumn(format="percent"),
+                "基准收益": st.column_config.NumberColumn(format="percent"),
+                "超额": st.column_config.NumberColumn(format="percent"),
+            },
         )
         aggregate = payload.get("aggregate") or {}
         st.caption(
@@ -484,9 +502,9 @@ def _stress(repo) -> None:
             hide_index=True,
             use_container_width=True,
             column_config={
-                "收益": st.column_config.NumberColumn(format="%.2%"),
-                "最大回撤": st.column_config.NumberColumn(format="%.2%"),
-                "基准收益": st.column_config.NumberColumn(format="%.2%"),
+                "收益": st.column_config.NumberColumn(format="percent"),
+                "最大回撤": st.column_config.NumberColumn(format="percent"),
+                "基准收益": st.column_config.NumberColumn(format="percent"),
             },
         )
 
@@ -542,7 +560,7 @@ def _stress(repo) -> None:
             display.rename(columns={"name": "情景", "impact": "组合冲击", "shocks": "冲击假设"}),
             hide_index=True,
             use_container_width=True,
-            column_config={"组合冲击": st.column_config.NumberColumn(format="%.2%")},
+            column_config={"组合冲击": st.column_config.NumberColumn(format="percent")},
         )
 
     exposures = payload.get("exposures") or {}

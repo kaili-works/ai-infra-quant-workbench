@@ -177,6 +177,33 @@ def _repo(tmp_path) -> SqliteRepository:
     return repo
 
 
+def test_mapping_dedups_share_classes(tmp_path):
+    repo = _repo(tmp_path)
+    repo.upsert_funds(
+        [
+            FundInfo(fund_code="000001", name="测试科技增强A", fund_type="指数型-股票"),
+            FundInfo(fund_code="000002", name="测试科技增强C", fund_type="指数型-股票"),
+        ]
+    )
+    holdings_a = [
+        item
+        for item in normalize_fund_holdings(_holdings_frame(), "000001")
+        if item.report_period == date(2026, 6, 30)
+    ]
+    holdings_c = [
+        item
+        for item in normalize_fund_holdings(_holdings_frame(), "000002")
+        if item.report_period == date(2026, 6, 30)
+    ]
+    repo.replace_fund_holdings("000001", 2026, holdings_a)
+    repo.replace_fund_holdings("000002", 2026, holdings_c)
+
+    report = build_fund_mapping(repo, as_of=AS_OF)
+    codes = {item.fund_code for item in report.rows}
+    assert "000001" in codes
+    assert "000002" not in codes
+
+
 def test_mapping_coverage_and_archive(tmp_path):
     repo = _repo(tmp_path)
     report = build_fund_mapping(repo, as_of=AS_OF)

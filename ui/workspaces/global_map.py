@@ -140,7 +140,8 @@ def _score_chart(rows: list[dict[str, Any]]) -> None:
         go.Bar(
             x=values,
             y=[
-                _clip(row.get("name") or row.get("instrument_id", ""))
+                f"{row.get('instrument_id', '')} "
+                f"{_clip(row.get('name') or row.get('instrument_id', ''), 12)}"
                 for row in items
             ],
             orientation="h",
@@ -152,11 +153,11 @@ def _score_chart(rows: list[dict[str, Any]]) -> None:
         )
     )
     figure.update_layout(
-        xaxis_range=[0, max(values + [1.0]) * 1.25],
+        xaxis_range=[0, 100],
         yaxis={"autorange": "reversed"},
     )
     styled = common.style_figure(figure, min(150 + 24 * len(items), 420))
-    styled.update_layout(margin={"l": 124, "r": 16, "t": 30, "b": 30})
+    styled.update_layout(margin={"l": 164, "r": 16, "t": 30, "b": 30})
     st.plotly_chart(styled, use_container_width=True, theme=None)
     st.caption("全球标的综合评分（取前 12）；覆盖率、估值与财务字段见下表。")
 

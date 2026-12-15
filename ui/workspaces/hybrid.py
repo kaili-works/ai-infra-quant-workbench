@@ -337,13 +337,14 @@ def _render(out_dir: Path, record: dict[str, Any]) -> dict[str, Any] | None:
             },
         ]
     )
-    common.metric_strip(metrics, columns=2)
-    st.caption(
-        f"目标 股票 {common.format_pct(sleeves.get('stock_target'))} · "
-        f"海外 {common.format_pct(sleeves.get('overseas_fund_target'))} · "
-        f"现金 {common.format_pct(sleeves.get('cash_target'))}；"
-        f"差异来自单票上限、基金触顶与不可用标的。"
-    )
+    with st.container(key="hybrid_result_summary"):
+        common.metric_strip(metrics, columns=3)
+        st.caption(
+            f"目标 股票 {common.format_pct(sleeves.get('stock_target'))} · "
+            f"海外 {common.format_pct(sleeves.get('overseas_fund_target'))} · "
+            f"现金 {common.format_pct(sleeves.get('cash_target'))}；"
+            f"差异来自单票上限、基金触顶与不可用标的。"
+        )
     return payload
 
 

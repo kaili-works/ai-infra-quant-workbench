@@ -137,7 +137,10 @@ def _coverage_chart(rows: list[dict[str, Any]]) -> None:
     for index, track in enumerate(tracks):
         figure.add_trace(
             go.Bar(
-                y=[_clip(row.get("name", "")) for row in items],
+                y=[
+                    f"{row.get('fund_code', '')} {_clip(row.get('name', ''), 12)}"
+                    for row in items
+                ],
                 x=[(row.get("tracks") or {}).get(track, 0.0) for row in items],
                 orientation="h",
                 name=_TRACK_LABELS.get(track, track),
@@ -147,12 +150,12 @@ def _coverage_chart(rows: list[dict[str, Any]]) -> None:
         )
     figure.update_layout(
         barmode="stack",
-        xaxis_tickformat=".0%",
+        xaxis={"tickformat": ".0%", "range": [0, 1]},
         yaxis={"autorange": "reversed"},
     )
     styled = common.style_figure(figure, min(150 + 24 * len(items), 420))
     styled.update_layout(
-        margin={"l": 152, "r": 12, "t": 64, "b": 30},
+        margin={"l": 208, "r": 12, "t": 64, "b": 30},
         legend={
             "orientation": "h",
             "yanchor": "bottom",
@@ -163,7 +166,10 @@ def _coverage_chart(rows: list[dict[str, Any]]) -> None:
         },
     )
     st.plotly_chart(styled, use_container_width=True, theme=None)
-    st.caption("每只基金在各赛道的持仓占比，按赛道权重合计取前 12 只；覆盖率与置信度见下表。")
+    st.caption(
+        "每只基金在各赛道的持仓占比（同基金 A/C 份额仅保留一个代表），"
+        "按赛道权重合计取前 12 只；覆盖率与置信度见下表。"
+    )
 
 
 def _table(rows: list[dict[str, Any]]) -> None:
