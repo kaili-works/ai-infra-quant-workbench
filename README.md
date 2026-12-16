@@ -118,7 +118,65 @@ powershell -ExecutionPolicy Bypass -File scripts/start.ps1
 
 上述同步命令会直接写入 `data/quant_workbench.db`（可用 `--db` 改路径），不需要额外的导入或加载步骤；工作台默认读取同一个数据库，也可以在侧栏「数据源」里修改路径。
 
-打开 `http://127.0.0.1:8502`，即可在深蓝终端风格的工作台中查看结果。直接运行 `streamlit run ui/app.py` 也可以，此时请先设置 `$env:PYTHONPATH="src"`。
+打开 `http://127.0.0.1:8502`，即可在深蓝终端风格的工作台中查看结果。直接运行 `streamlit run ui/app.py` 也可以，此时请先设置 `$env:PYTHONPATH="src"`；macOS / Linux 可使用 `export PYTHONPATH=src && streamlit run ui/app.py`（`scripts/start.ps1` 仅适用于 Windows PowerShell）。
+
+### 完整数据初始化
+
+以下流程用于从空数据库构建可跑完整选股、历史回测与研究质量的本地数据。需要本机能联网访问 AkShare / baostock / 东财 / 巨潮等数据源；全量行情和财务同步可能耗时数小时，并可能遇到数据源限流，`backfill` 支持断点续跑。把仓库克隆到本地后，可将本节直接交给有终端权限的 AI 助手按顺序执行。
+
+1. **安装依赖并设置环境**：
+
+```powershell
+pip install -r requirements.lock
+pip install --no-deps -e .
+$env:PYTHONPATH="src"   # Linux/macOS 使用 export PYTHONPATH=src
+```
+
+2. **同步主数据、公告日、财务与分红**。仓库当前财务覆盖 23 个报告期（2021一季—2026三季）；如需更早的 TTM/ROE 历史，可向前补 2020 年报及更早报告期：
+
+```powershell
+$periods = @(
+  "2021一季","2021半年","2021三季","2021年报",
+  "2022一季","2022半年","2022三季","2022年报",
+  "2023一季","2023半年","2023三季","2023年报",
+  "2024一季","2024半年","2024三季","2024年报",
+  "2025一季","2025半年","2025三季","2025年报",
+  "2026一季","2026半年","2026三季"
+)
+foreach ($p in $periods) {
+  python -m quant_workbench.cli data-sync --period $p
+  python -m quant_workbench.cli fundamental-sync --period $p
+  python -m quant_workbench.cli dividend-sync --period $p
+}
+```
+
+3. **回补日线行情、历史 ST 与复权因子，并同步沪深300基准**。`backfill` 默认回补 `prices,adjust`，支持断点续跑；baostock 同时只运行一个任务，不要并行启动多个回补：
+
+```powershell
+python -m quant_workbench.cli backfill --start 2021-01-01
+python -m quant_workbench.cli benchmark-sync --code sh.000300 --start 2021-01-01
+```
+
+4. **导入当前赛道归属并重建时点归属**：
+
+```powershell
+python -m quant_workbench.cli membership-import --csv configs/tracks_membership.csv
+python -m quant_workbench.cli membership-history --start 2021-01-01
+```
+
+> `membership-history` 会先通过 AkShare 同步当前名单（277 只）的历史主营构成，再生成 `track_membership_history`。若中断可重跑；抓取完成后可用 `--skip-sync` 只做重建。**不要省略这一步**：未重建时点归属时，选股/回测会回退到当前名单回溯历史，存在前视偏差。
+
+5. **校验并启动**：
+
+```powershell
+python -m quant_workbench.cli data-check
+python -m quant_workbench.cli config-check --config configs/fundized_tracks.yaml
+powershell -ExecutionPolicy Bypass -File scripts/start.ps1
+```
+
+6. **可选数据**：混合组合、基金映射、ETF 质量、全球映射与风险监控还需要基金持仓/净值、ETF 行情、QDII 持仓与公告快讯等数据，对应命令见下方“常用 CLI”；这些不影响 A 股选股与历史回测主流程。初始化完成后建议执行 `python scripts/db_backup.py` 备份数据库与运行产物。
+
+**日常更新**：新增报告期时，用新的 `--period` 重复执行 `data-sync`、`fundamental-sync`、`dividend-sync`；行情与复权因子执行 `backfill --start <起始日>` 断点续跑；若赛道规则或名单有调整，先更新配置/CSV，再执行 `membership-import` 与 `membership-history` 重建归属，然后重跑选股、回测及依赖名单的研究质量结果。
 
 ## 工作台
 
@@ -176,6 +234,9 @@ python -m quant_workbench.cli membership-import --csv configs/tracks_membership.
 python -m quant_workbench.cli membership-candidates --symbols configs/membership_seeds.csv
 # 或用申万行业前缀扩展种子
 python -m quant_workbench.cli membership-candidates --industries C39,C35,C40,C38,I65,I64 --out configs/tracks_membership.csv
+
+# 按历史主营构成重建时点赛道归属（默认同步当前名单全部标的；已同步过可加 --skip-sync）
+python -m quant_workbench.cli membership-history --start 2021-01-01
 
 # 运行历史回测（季度调仓，默认相对沪深300）
 python -m quant_workbench.cli backtest --start 2021-01-01 --benchmark sh.000300
@@ -282,6 +343,7 @@ tests/             单元、回归与金样本
 - 本项目**仅用于研究与教育**，不构成任何投资建议或收益承诺；
 - 不接券商接口，不自动下单；
 - 个人持仓与本地数据只保存在本机 SQLite，不上传；
+- 默认仅监听 `127.0.0.1` 且无鉴权；局域网演示可使用 `scripts/start.ps1 -Lan`，公网部署需自行增加反向代理、HTTPS 与鉴权；本项目不内置多用户、容器化或云平台部署配置；
 - 不提供绝对估值与内在价值判断，估值分位只做横截面比较；
 - 不为“是否投资某条产业链”提供结论，赛道与权重由人工设定并版本化；
 - 回测为单一周期样本内结果，收益主要来自赛道 beta，不能作为未来收益预期；
@@ -302,13 +364,6 @@ tests/             单元、回归与金样本
 - [数据源实测结论](docs/spike_data_feasibility.md)
 - [变更日志](CHANGELOG.md)
 - [参与贡献](CONTRIBUTING.md)
-
-<details>
-<summary>维护者与开发过程文档</summary>
-
-需求文档、开发计划、UI 骨架、开发进度、项目记忆与 ADR 属于内部开发过程文档，保留在内部归档中，不随当前公开仓库分发；本仓库公开内容为可运行代码、配置、使用与参考文档及界面预览。
-
-</details>
 
 ## License
 
