@@ -114,11 +114,12 @@ python -m quant_workbench.cli select --as-of 2025-12-01 --config configs/fundize
 
 # 5. 启动工作台（默认 8502，仅本机；可选 -Port 8503 -NoBrowser）
 powershell -ExecutionPolicy Bypass -File scripts/start.ps1
+# Windows 也可直接双击仓库根目录的 start_workbench.bat
 ```
 
 上述同步命令会直接写入 `data/quant_workbench.db`（可用 `--db` 改路径），不需要额外的导入或加载步骤；工作台默认读取同一个数据库，也可以在侧栏「数据源」里修改路径。
 
-打开 `http://127.0.0.1:8502`，即可在深蓝终端风格的工作台中查看结果。直接运行 `streamlit run ui/app.py` 也可以，此时请先设置 `$env:PYTHONPATH="src"`；macOS / Linux 可使用 `export PYTHONPATH=src && streamlit run ui/app.py`（`scripts/start.ps1` 仅适用于 Windows PowerShell）。
+打开 `http://127.0.0.1:8502`，即可在深蓝终端风格的工作台中查看结果。Windows 下双击 `start_workbench.bat` 即可启动（无需手动输入命令；出错时会暂停显示错误）。直接运行 `streamlit run ui/app.py` 也可以，此时请先设置 `$env:PYTHONPATH="src"`；macOS / Linux 可使用 `export PYTHONPATH=src && streamlit run ui/app.py`（`scripts/start.ps1` 与 `start_workbench.bat` 仅适用于 Windows）。
 
 ### 完整数据初始化
 
