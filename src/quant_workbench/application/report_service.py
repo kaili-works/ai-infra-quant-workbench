@@ -143,6 +143,7 @@ def render_backtest_report(
         f"| 基准 | {benchmark_label} |",
         f"| 基准累计收益 | {_pct(benchmark_total)} |",
         f"| 超额年化 | {_pct(metrics.get('excess_annualized'))} |",
+        f"| 超额年化（几何） | {_pct(metrics.get('excess_annualized_geometric'))} |",
         f"| 跟踪误差 | {_pct(metrics.get('tracking_error'))} |",
         f"| 信息比率 | {_num(metrics.get('information_ratio'))} |",
         "",
@@ -150,7 +151,9 @@ def render_backtest_report(
         "",
         f"- 基准：{benchmark_label}；缺失外部指数时回退为策略股票池等权日再平衡。",
         "- 赛道归属使用当前名单回溯历史，存在前视与幸存者偏差；财务按公告日次日生效。",
-        "- 涨跌停只处理一字板，盘中触板不推断。",
+        "- 夏普按无风险利率 2% 计算；超额年化同时给出算术与几何两种口径。",
+        "- 调仓设 1% 不交易带，权重偏离小于带宽时不交易。",
+        "- 涨跌停按开盘价是否触板判断，盘中触板不推断。",
         "- 历史回测不代表未来收益。",
         "",
     ]

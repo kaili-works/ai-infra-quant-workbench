@@ -79,6 +79,17 @@ def test_limit_state_detects_one_word_board():
     assert limit_state("300001.SZ", False, 11.0, 11.0, 11.0, 10.0) == 0
 
 
+def test_limit_state_uses_open_price_when_board_opens_later():
+    # 开盘即涨停、盘中打开：仍视为无法按开盘价买入
+    assert limit_state("600000.SH", False, 11.0, 11.0, 10.5, 10.0) == 1
+    # 开盘即跌停、盘中有反弹：仍视为无法按开盘价卖出
+    assert limit_state("600000.SH", False, 9.0, 9.4, 9.0, 10.0) == -1
+    # 涨跌停价按分取整：10.03 × 1.1 = 11.033 → 11.03
+    assert limit_state("600000.SH", False, 11.03, 11.2, 11.0, 10.03) == 1
+    # 开盘未触板不做推断
+    assert limit_state("600000.SH", False, 10.8, 11.0, 10.6, 10.0) == 0
+
+
 def test_index_benchmark_nav_forward_fills_missing_days(tmp_path):
     from quant_workbench.application.backtest_service import _index_benchmark_nav
     from quant_workbench.data.repositories.sqlite_repo import SqliteRepository

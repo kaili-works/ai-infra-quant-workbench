@@ -1,7 +1,8 @@
 """涨跌停与停牌判定（FR-BT-004）。
 
-只处理“一字板”这种确定性无法成交的情形；盘中触板后打开的情况需要逐笔数据，
-当前日线口径无法区分，不做过度推断。
+开盘价达到涨跌停价即视为无法按 T+1 开盘价成交：一字板与开盘封板后盘中
+打开的日线无法区分排队与部分成交，统一按“开盘涨停不能买、开盘跌停不能卖”
+处理，不做盘中触板的过度推断。
 """
 
 from __future__ import annotations
@@ -18,6 +19,12 @@ def price_limit_ratio(instrument_id: str, is_st: bool) -> float:
     return 0.10
 
 
+def limit_price(price: float, ratio: float, *, upper: bool) -> float:
+    """按交易所口径把涨跌停价取整到分。"""
+    raw = price * (1.0 + ratio) if upper else price * (1.0 - ratio)
+    return round(raw + 1e-9, 2)
+
+
 def limit_state(
     instrument_id: str,
     is_st: bool,
@@ -26,16 +33,17 @@ def limit_state(
     low: float,
     preclose: float | None,
 ) -> int:
-    """返回 1=涨停（不能买）、-1=跌停（不能卖）、0=正常。"""
+    """返回 1=开盘涨停（不能买）、-1=开盘跌停（不能卖）、0=正常。
+
+    `high` / `low` 保留在签名中以兼容日线数据接口，判断只使用开盘价与昨收。
+    """
     if preclose is None or preclose <= 0:
         return 0
-    if high > low + 1e-9:
-        return 0
     ratio = price_limit_ratio(instrument_id, is_st)
-    upper = preclose * (1.0 + ratio)
-    lower = preclose * (1.0 - ratio)
-    if open_price >= upper * (1.0 - TOL):
+    upper = limit_price(preclose, ratio, upper=True)
+    lower = limit_price(preclose, ratio, upper=False)
+    if open_price >= upper - TOL:
         return 1
-    if open_price <= lower * (1.0 + TOL):
+    if open_price <= lower + TOL:
         return -1
     return 0

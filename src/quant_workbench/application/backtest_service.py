@@ -18,7 +18,12 @@ import pandas as pd
 from ..data.repositories.sqlite_repo import SqliteRepository
 from ..domain.backtest.calendar import Frequency, period_end_rebalance_dates
 from ..domain.backtest.costs import CostModel, default_a_share_cost
-from ..domain.backtest.engine import ActionEvent, BacktestResult, run_backtest
+from ..domain.backtest.engine import (
+    DEFAULT_REBALANCE_BAND,
+    ActionEvent,
+    BacktestResult,
+    run_backtest,
+)
 from ..domain.backtest.limits import limit_state
 from ..domain.performance import summarize
 from ..domain.portfolio.boards import apply_board_substitutes
@@ -213,6 +218,7 @@ def _execute(
         cost=cost or default_a_share_cost(),
         cost_buffer=0.01,
         limit_states=market.limit_states,
+        rebalance_band=DEFAULT_REBALANCE_BAND,
     )
 
 

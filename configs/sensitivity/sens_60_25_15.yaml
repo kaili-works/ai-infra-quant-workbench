@@ -1,7 +1,7 @@
-# 权重敏感性对照 · 基线：核心 60 / 次核心 25 / 间接 15
+﻿# 权重敏感性对照 · 基线：核心 60 / 次核心 25 / 间接 15
 # 与 configs/default.yaml 完全一致，仅版本号不同，便于同一数据快照下与其他变体同批对照
 strategy_id: tech_shovel_v1
-version: 0.4.3-sens-60-25-15
+version: 0.3.0-sens-60-25-15
 name: 权重对照 60/25/15（基线）
 
 tracks:

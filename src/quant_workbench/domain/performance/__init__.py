@@ -11,6 +11,7 @@ from collections.abc import Mapping, Sequence
 from datetime import date
 
 TRADING_DAYS = 252
+DEFAULT_RISK_FREE_RATE = 0.02
 
 
 def nav_series(nav: Mapping[date, float]) -> list[tuple[date, float]]:
@@ -116,7 +117,12 @@ def benchmark_comparison(
     benchmark_returns = daily_returns(benchmark_nav)
     common = sorted(set(strategy_returns) & set(benchmark_returns))
     if len(common) < 2:
-        return {"excess_annualized": None, "tracking_error": None, "information_ratio": None}
+        return {
+            "excess_annualized": None,
+            "excess_annualized_geometric": None,
+            "tracking_error": None,
+            "information_ratio": None,
+        }
 
     diffs = [strategy_returns[day] - benchmark_returns[day] for day in common]
     tracking_error = statistics.stdev(diffs) * math.sqrt(TRADING_DAYS)
@@ -125,8 +131,21 @@ def benchmark_comparison(
     information_ratio = (
         (strategy_annual - benchmark_annual) / tracking_error if tracking_error > 0 else None
     )
+    common_set = set(common)
+    strategy_geo = annualized_return(
+        {day: value for day, value in strategy_nav.items() if day in common_set}
+    )
+    benchmark_geo = annualized_return(
+        {day: value for day, value in benchmark_nav.items() if day in common_set}
+    )
+    excess_geometric = (
+        strategy_geo - benchmark_geo
+        if strategy_geo is not None and benchmark_geo is not None
+        else None
+    )
     return {
         "excess_annualized": strategy_annual - benchmark_annual,
+        "excess_annualized_geometric": excess_geometric,
         "tracking_error": tracking_error,
         "information_ratio": information_ratio,
     }
@@ -136,13 +155,15 @@ def summarize(
     nav: Mapping[date, float],
     trades: Sequence[tuple[float, float]],
     benchmark_nav: Mapping[date, float] | None = None,
+    *,
+    risk_free: float = DEFAULT_RISK_FREE_RATE,
 ) -> dict[str, float | None]:
     returns = list(daily_returns(nav).values())
     summary: dict[str, float | None] = {
         "total_return": total_return(nav),
         "annualized_return": annualized_return(nav),
         "annualized_volatility": annualized_volatility(returns),
-        "sharpe": sharpe_ratio(returns),
+        "sharpe": sharpe_ratio(returns, risk_free),
         "max_drawdown": max_drawdown(nav),
         "calmar": calmar_ratio(nav),
         "annualized_turnover": annualized_turnover(trades, nav),

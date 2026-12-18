@@ -15,6 +15,8 @@ from datetime import date
 from .costs import CostModel
 from .ledger import TOL, Account, Fill, LedgerError, Side
 
+DEFAULT_REBALANCE_BAND = 0.01
+
 
 @dataclass(frozen=True)
 class ActionEvent:
@@ -68,6 +70,7 @@ def run_backtest(
     lot_size: int = 100,
     cost_buffer: float = 0.0,
     limit_states: Mapping[date, Mapping[str, int]] | None = None,
+    rebalance_band: float = 0.0,
     asset_types: Mapping[str, str] | None = None,
     asset_costs: Mapping[str, CostModel] | None = None,
 ) -> BacktestResult:
@@ -75,6 +78,8 @@ def run_backtest(
         raise ValueError("回测区间不能为空")
     if not 0.0 <= cost_buffer < 1.0:
         raise ValueError("cost_buffer 必须在 [0, 1) 内")
+    if not 0.0 <= rebalance_band < 1.0:
+        raise ValueError("rebalance_band 必须在 [0, 1) 内")
 
     cost_model = cost or CostModel()
 
@@ -126,6 +131,7 @@ def run_backtest(
                 rejections,
                 cost_buffer,
                 (limit_states or {}).get(day, {}),
+                band=rebalance_band,
             )
 
         equity = account.cash.cash
@@ -188,6 +194,7 @@ def _rebalance(
     rejections: list[Rejection],
     cost_buffer: float = 0.0,
     states: Mapping[str, int] | None = None,
+    band: float = 0.0,
 ) -> None:
     limit_states = states or {}
     def price_of(instrument_id: str) -> float | None:
@@ -214,6 +221,20 @@ def _rebalance(
         instrument_id: weight * equity * (1.0 - cost_buffer)
         for instrument_id, weight in targets.items()
     }
+    if band > 0 and equity > 0:
+        for instrument_id, quantity in held.items():
+            if quantity <= TOL:
+                continue
+            target_weight = targets.get(instrument_id, 0.0)
+            if target_weight <= TOL:
+                continue
+            open_price = opens.get(instrument_id)
+            if open_price is None or open_price <= 0:
+                continue
+            current_value = quantity * open_price
+            if abs(target_weight - current_value / equity) < band:
+                # 偏离在带宽内：目标市值对齐当前市值，不为小幅偏离支付交易成本。
+                target_values[instrument_id] = current_value
 
     for instrument_id in sorted(set(held) | set(target_values)):
         state = limit_states.get(instrument_id, 0)

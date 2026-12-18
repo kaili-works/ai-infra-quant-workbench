@@ -43,6 +43,7 @@ class FactorDefinition(BaseModel):
     direction: FactorDirection
     numerator: str = Field(min_length=1)
     denominator: str | None = None
+    denominator_positive: bool = False
     unit: str = ""
     min_coverage: float = Field(default=0.8, ge=0.0, le=1.0)
     version: str = Field(default="1", min_length=1)
@@ -100,8 +101,9 @@ DEFAULT_FACTORS: tuple[FactorDefinition, ...] = (
         direction=FactorDirection.POSITIVE,
         numerator="ocfps",
         denominator="eps",
+        denominator_positive=True,
         unit="倍",
-        notes="每股经营现金流 / 每股收益；eps 缺失或为 0 时为空",
+        notes="每股经营现金流 / 每股收益；eps 缺失或非正时为空",
     ),
     FactorDefinition(
         factor_id="earnings_yield",

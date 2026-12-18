@@ -188,6 +188,46 @@ def test_virtual_profile_build_and_apply(tmp_path):
     assert again.turnover_banded == pytest.approx(0.0)
 
 
+def test_virtual_profile_drifts_baseline_weights(tmp_path):
+    repo = _repo(tmp_path)
+    _selection(repo, tmp_path, "sel_prev", "2026-12-08", {"600000.SH": 0.5}, "snap_a")
+    _selection(repo, tmp_path, "sel_curr", "2026-12-15", {"600000.SH": 0.5}, "snap_b")
+    repo.upsert_tracking_profile(
+        "default",
+        name="默认跟踪",
+        start_date=AS_OF,
+        mode="virtual",
+        notional=1_000_000,
+    )
+    repo.save_tracking_positions("default", {"600000.SH": 0.5})
+    repo.mark_tracking_profile_run("default", "sel_prev")
+    repo.upsert_prices(
+        [
+            PriceBar(
+                instrument_id="600000.SH",
+                trade_date=date(2026, 12, 15),
+                open=12,
+                high=12,
+                low=12,
+                close=12,
+                volume=1,
+                amount=12,
+            )
+        ]
+    )
+
+    report = build_tracking_report(
+        repo, as_of=date(2026, 12, 15), profile_id="default"
+    )
+
+    row = next(item for item in report.rows if item.instrument_id == "600000.SH")
+    # 0.5 × 12 / 10 = 0.6，现金 0.5 不变，归一后 0.6 / 1.1
+    assert row.baseline_weight == pytest.approx(0.6 / 1.1)
+    assert report.baseline_source == "虚拟持仓"
+    assert report.baseline_date == "2026-12-08"
+    assert any("漂移" in item for item in report.caveats)
+
+
 def test_profile_uses_actual_holdings_when_present(tmp_path):
     repo = _repo(tmp_path)
     _selection(

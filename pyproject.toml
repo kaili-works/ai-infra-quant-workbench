@@ -1,6 +1,6 @@
 [project]
 name = "ai-infra-quant"
-version = "0.5.1"
+version = "0.5.2"
 description = "AI 基础设施量化工作台：本地化 AI 基础设施投研与组合回测"
 requires-python = ">=3.10"
 dependencies = [

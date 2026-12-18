@@ -1,7 +1,7 @@
-# 权重敏感性对照 · 核心 60 / 次核心 30 / 间接 10
+﻿# 权重敏感性对照 · 核心 60 / 次核心 30 / 间接 10
 # 只改分层权重，其余与 configs/default.yaml 完全一致；用于同口径回测对照，不作默认方案
 strategy_id: tech_shovel_v1
-version: 0.4.3-sens-60-30-10
+version: 0.3.0-sens-60-30-10
 name: 权重对照 60/30/10
 
 tracks:

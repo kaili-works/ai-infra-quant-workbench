@@ -141,6 +141,7 @@ def _overview_frame(
             "annualized_turnover": "年化单边换手",
             "cost_ratio": "成本占比",
             "excess_annualized": "超额年化",
+            "excess_annualized_geometric": "超额年化（几何）",
             "tracking_error": "跟踪误差",
             "information_ratio": "信息比率",
             "final_nav": "期末净值",

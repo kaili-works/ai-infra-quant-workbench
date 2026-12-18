@@ -26,6 +26,8 @@ def compute_factor(definition: FactorDefinition, inputs: Mapping[str, float]) ->
     denominator = inputs.get(definition.denominator)
     if denominator is None or not math.isfinite(denominator) or abs(denominator) <= TOL:
         return None
+    if definition.denominator_positive and denominator <= 0:
+        return None
     return float(numerator) / float(denominator)
 
 

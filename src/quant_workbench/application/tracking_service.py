@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
@@ -172,13 +173,17 @@ def build_tracking_report(
         profile = repository.load_tracking_profile(profile_id)
         if profile is None:
             raise ValueError(f"跟踪档案不存在：{profile_id}")
-        baseline_weights, baseline_source = _profile_weights(
+        baseline_weights, baseline_source, baseline_notes, baseline_date = _profile_weights(
             repository, profile, as_of
         )
         baseline_meta = _instrument_meta(repository, baseline_weights)
         baseline = {
             "run_id": f"profile:{profile_id}",
-            "start_date": str(profile.get("start_date") or "")[:10],
+            "start_date": (
+                baseline_date.isoformat()
+                if baseline_date
+                else str(profile.get("start_date") or "")[:10]
+            ),
             "strategy_id": current.get("strategy_id"),
             "strategy_version": current.get("strategy_version"),
             "data_snapshot_id": current.get("data_snapshot_id"),
@@ -188,6 +193,7 @@ def build_tracking_report(
         if baseline["run_id"] == current["run_id"]:
             raise ValueError("上期与本期不能是同一运行")
         baseline_weights, baseline_meta = _load_candidates(repository, baseline)
+        baseline_notes, baseline_date = [], None
 
     current_weights, current_meta = _load_candidates(repository, current)
     if not current_weights:
@@ -304,6 +310,8 @@ def build_tracking_report(
         if item.executability == "不足1手"
     )
     report.lot_cash_ratio = report.lot_cash_amount / notional
+    if baseline_notes:
+        report.caveats = [*report.caveats, *baseline_notes]
     if downgrade_notes:
         report.caveats = [
             *report.caveats,
@@ -500,19 +508,96 @@ def _profile_weights(
     repository: SqliteRepository,
     profile: dict[str, Any],
     as_of: date,
-) -> tuple[dict[str, float], str]:
+) -> tuple[dict[str, float], str, list[str], date | None]:
     mode = str(profile.get("mode") or "hybrid")
     if mode in {"actual", "hybrid"}:
         actual = _actual_weights(repository, as_of)
         if actual:
-            return actual, "真实持仓"
+            return actual, "真实持仓", [], None
     if mode in {"virtual", "hybrid"}:
         virtual = repository.load_tracking_positions(str(profile["profile_id"]))
         if virtual:
-            return virtual, "虚拟持仓"
+            return _drift_virtual_weights(repository, profile, virtual, as_of)
     if mode == "actual":
-        return {}, "空仓（真实持仓未录入）"
-    return {}, "空仓（首次建仓）"
+        return {}, "空仓（真实持仓未录入）", [], None
+    return {}, "空仓（首次建仓）", [], None
+
+
+def _virtual_baseline_date(
+    repository: SqliteRepository, profile: dict[str, Any]
+) -> date | None:
+    """虚拟持仓的基准日取最近一次写入目标权重的运行日期。"""
+    run_id = profile.get("last_run_id")
+    if not run_id:
+        return None
+    record = repository.load_research_run(str(run_id))
+    if not record:
+        return None
+    try:
+        return date.fromisoformat(str(record.get("start_date") or "")[:10])
+    except ValueError:
+        return None
+
+
+def _price_map_at(
+    repository: SqliteRepository, day: date, codes: set[str]
+) -> dict[str, float]:
+    prices: dict[str, float] = {}
+    frame = repository.load_latest_prices(day)
+    if not frame.empty:
+        prices = {
+            str(row["instrument_id"]): float(row["close"])
+            for row in frame.to_dict("records")
+            if row["close"] is not None and not pd.isna(row["close"])
+        }
+    missing = set(codes) - set(prices)
+    if missing:
+        fund_prices, _ = _latest_fund_prices(repository, day, missing)
+        prices.update(fund_prices)
+    return prices
+
+
+def _drift_virtual_weights(
+    repository: SqliteRepository,
+    profile: dict[str, Any],
+    weights: dict[str, float],
+    as_of: date,
+) -> tuple[dict[str, float], str, list[str], date | None]:
+    """按基准日与数据时点的行情把虚拟持仓权重漂移一遍。
+
+    现金按权重差额保持不变；缺任一期末行情的标的按原权重保留并给出提示。
+    """
+    base_date = _virtual_baseline_date(repository, profile)
+    if base_date is None or base_date >= as_of:
+        return weights, "虚拟持仓", [], None
+    codes = set(weights)
+    start_prices = _price_map_at(repository, base_date, codes)
+    end_prices = _price_map_at(repository, as_of, codes)
+    cash = max(0.0, 1.0 - sum(weights.values()))
+    values: dict[str, float] = {}
+    missing: list[str] = []
+    for code, weight in weights.items():
+        start = start_prices.get(code)
+        end = end_prices.get(code)
+        if start and end and start > 0:
+            values[code] = weight * end / start
+        else:
+            values[code] = weight
+            missing.append(code)
+    total = cash + sum(values.values())
+    if total <= 0:
+        return weights, "虚拟持仓", [], None
+    notes = [f"虚拟持仓已按 {base_date} 至 {as_of} 的行情漂移，现金部分保持不变。"]
+    if missing:
+        notes.append(
+            "以下标的缺少基期或当期行情，按原权重保留：" + "、".join(sorted(missing))
+        )
+    return (
+        {code: value / total for code, value in values.items()},
+        "虚拟持仓",
+        notes,
+        base_date,
+    )
 
 
 def _actual_weights(
@@ -745,7 +830,13 @@ def _quantity(delta_weight: float, price: float | None, notional: float) -> int 
     if price is None or price <= 0 or abs(delta_weight) < 1e-12:
         return None
     shares = abs(delta_weight) * notional / price
-    rounded = int(round(shares / 100.0)) * 100
+    # 买入必须整手，不足 1 手不下单；A 股卖出允许零股，按就近整手近似。
+    lots = (
+        math.floor(shares / 100.0 + 1e-9)
+        if delta_weight > 0
+        else round(shares / 100.0)
+    )
+    rounded = int(lots) * 100
     if rounded <= 0:
         return None
     return rounded if delta_weight > 0 else -rounded
